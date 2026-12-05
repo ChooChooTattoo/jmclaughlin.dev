@@ -1,24 +1,29 @@
 ---
 name: deploy
-description: Deploy jmclaughlin.dev to GitHub Pages — build, commit the out/ directory, push to main, and the branch-protection gotcha when changing the trigger branch.
+description: Deploy jmclaughlin.dev to GitHub Pages: shipping a change (merge to main), redeploying, checking a deploy, or changing the deploy trigger branch.
 ---
 
 # Deploying jmclaughlin.dev
 
-The site deploys to GitHub Pages from the `out/` directory:
+A deploy is a merge to `main`. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site in CI and publishes `out/` to GitHub Pages. `out/` is a build artifact (gitignored), so it never goes in a commit.
 
-1. Build: `npm run build`
-2. Commit the `out/` directory changes
-3. Push to the `main` branch
-4. GitHub Pages serves from the repository root (CNAME file points to jmclaughlin.dev)
+## Ship a change
 
-The `.nojekyll` file in `/public` prevents GitHub Pages from processing the site with Jekyll.
+1. Run `npm run build` on the branch. CI runs the same build, so a local failure is a failed deploy.
+2. Merge the PR into `main`. A ruleset on `main` blocks force-pushes and deletion, so changes reach it through PR merges.
+3. Watch the deploy: `gh run list --workflow deploy.yml -L 1`, then `gh run watch <run-id>`. Done when the run concludes `success` and https://jmclaughlin.dev shows the change.
 
-## Gotcha: changing the deployment trigger branch
+To redeploy `main` without a new commit: `gh workflow run deploy.yml`.
 
-The deploy workflow is at `.github/workflows/deploy.yml`. GitHub Pages deployments require two changes when the trigger branch changes:
+## Custom domain
 
-1. The `branches:` list in the workflow YAML
+The domain comes from `public/CNAME`, which Next.js copies into `out/`. `public/.nojekyll` stops Pages from running Jekyll on the build.
+
+## Gotcha: changing the deploy trigger branch
+
+The trigger branch is set in two places, and both must name the same branch:
+
+1. The `branches:` list in `.github/workflows/deploy.yml`
 2. The allowed branch in **Settings → Environments → github-pages** on GitHub
 
-Both must match or the deploy job will be rejected with a protection rule error.
+When they differ, the deploy job is rejected with a protection-rule error. Move the `main` ruleset to the new branch at the same time.
