@@ -56,3 +56,17 @@ See the `deploy` skill for deployment steps and the GitHub Pages branch-change g
 ### next-env.d.ts
 
 `next-env.d.ts` is auto-managed by Next.js and is gitignored. Running `npm run dev` (Turbopack) and `npm run build` generate different content, so the file must not be committed. It is regenerated automatically by any `next` command, so CI pipelines should run `npm run build` before any typecheck step.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for ChooChooTattoo/jmclaughlin.dev, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root, created only when needed. See `docs/agents/domain.md`.
