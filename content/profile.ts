@@ -3,12 +3,12 @@
  * visitors see; components only render what they are given.
  */
 
-export interface Hero {
+export interface HeroContent {
   headline: string;
   valueProposition: string;
 }
 
-export interface About {
+export interface AboutContent {
   content: string;
 }
 
@@ -24,7 +24,7 @@ export interface ExperienceEntry {
   description?: string;
 }
 
-export interface Projects {
+export interface ProjectsContent {
   placeholder: string;
 }
 
@@ -35,11 +35,11 @@ export interface ContactLink {
 }
 
 export interface Profile {
-  hero: Hero;
-  about: About;
+  hero: HeroContent;
+  about: AboutContent;
   skillCategories: readonly SkillCategory[];
   experience: readonly ExperienceEntry[];
-  projects: Projects;
+  projects: ProjectsContent;
   contactLinks: readonly ContactLink[];
 }
 

@@ -1,4 +1,5 @@
 import type { ExperienceEntry } from "@/content/profile";
+import { sectionHeadingId } from "./sectionHeadingId";
 
 interface ExperienceProps {
   id: string;
@@ -7,9 +8,9 @@ interface ExperienceProps {
 
 export default function Experience({ id, entries }: ExperienceProps): React.JSX.Element {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="px-4 py-12 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-12 lg:py-24">
+    <section id={id} aria-labelledby={sectionHeadingId(id)} className="px-4 py-12 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-3xl w-full">
-        <h2 id={`${id}-heading`} className="text-center text-2xl font-bold text-foreground sm:text-3xl md:text-4xl lg:text-5xl">Experience</h2>
+        <h2 id={sectionHeadingId(id)} className="text-center text-2xl font-bold text-foreground sm:text-3xl md:text-4xl lg:text-5xl">Experience</h2>
         <div className="mt-8 space-y-6 sm:mt-10 sm:space-y-8 md:mt-12 lg:space-y-10">
           {entries.map((entry) => (
             <div key={`${entry.company}-${entry.period}`} className="border-l-2 border-accent pl-4 sm:pl-6 md:pl-8">
