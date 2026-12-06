@@ -29,7 +29,7 @@ export interface ProjectsContent {
 }
 
 export interface ContactLink {
-  type: "email" | "linkedin" | "github";
+  type: "github" | "linkedin";
   label: string;
   url: string;
 }
@@ -101,8 +101,7 @@ export const profile: Profile = {
     placeholder: "Coming Soon",
   },
   contactLinks: [
-    { type: "email", label: "Email", url: "mailto:joe.mclaughlin.it@gmail.com" },
+    { type: "github", label: "GitHub", url: "https://github.com/ChooChooTattoo" },
     { type: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/jmclaughlin10/" },
-    { type: "github", label: "GitHub", url: "https://github.com/jmclaughlin10" },
   ],
 };
