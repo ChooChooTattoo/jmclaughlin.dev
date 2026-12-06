@@ -1,3 +1,4 @@
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -75,22 +76,25 @@ export default function Home(): React.JSX.Element {
   };
 
   return (
-    <main>
-      <Hero 
-        headline={siteContent.hero.headline}
-        valueProposition={siteContent.hero.valueProposition}
-      />
-      <About content={siteContent.about.content} />
-      <Skills skillCategories={siteContent.skills.categories} />
-      <div id="experience">
-        <Experience entries={siteContent.experience.entries} />
-      </div>
-      <div id="projects">
-        <Projects placeholder={siteContent.projects.placeholder} />
-      </div>
-      <div id="contact">
-        <Contact links={siteContent.contact.links} />
-      </div>
-    </main>
+    <>
+      <Nav />
+      <main>
+        <Hero 
+          headline={siteContent.hero.headline}
+          valueProposition={siteContent.hero.valueProposition}
+        />
+        <About content={siteContent.about.content} />
+        <Skills skillCategories={siteContent.skills.categories} />
+        <div id="experience">
+          <Experience entries={siteContent.experience.entries} />
+        </div>
+        <div id="projects">
+          <Projects placeholder={siteContent.projects.placeholder} />
+        </div>
+        <div id="contact">
+          <Contact links={siteContent.contact.links} />
+        </div>
+      </main>
+    </>
   );
 }

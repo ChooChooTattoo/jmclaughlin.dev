@@ -60,7 +60,6 @@ async function optimizeImage(filePath) {
   
   try {
     const image = sharp(filePath);
-    const metadata = await image.metadata();
     
     // Get original file size
     const originalSize = fs.statSync(filePath).size;

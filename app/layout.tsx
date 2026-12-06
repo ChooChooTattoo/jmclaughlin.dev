@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Lora, Satisfy } from "next/font/google";
 import "./globals.css";
-import Nav from "@/components/Nav";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -42,7 +41,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lora.variable} ${satisfy.variable}`}>
       <body className="antialiased">
-        <Nav />
         {children}
       </body>
     </html>

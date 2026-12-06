@@ -47,6 +47,26 @@ This script (in `/scripts/optimize-images.js`):
 
 See `/scripts/README.md` for detailed documentation on available scripts.
 
+## Quality gate
+
+Every PR and every push to `main` runs `.github/workflows/quality-gate.yml`: lint, typecheck, tests with coverage, build. Run the same checks locally:
+
+```bash
+npm run lint
+npm run typecheck      # runs `next typegen` first, since next-env.d.ts is generated
+npm test               # Vitest + Testing Library, once
+npm run test:coverage  # fails below 80% (thresholds in vitest.config.mts)
+npm run build
+```
+
+## Testing convention
+
+- Test the rendered profile page (`app/page.tsx`, next to it in `app/page.test.tsx`) by what a visitor can observe: roles, accessible names, headings, landmarks and link targets, found with Testing Library's `getByRole` and similar queries.
+- Never use snapshots, and never assert implementation details such as class names, internal component structure or props.
+- Presentational components in `/components` get no tests of their own. The page test covers them.
+- A refactor that leaves the page unchanged must not break any test.
+- `app/layout.tsx` (fonts, metadata) can't render in jsdom and is excluded from coverage. Check it against the built site instead.
+
 ## Deployment
 
 See the `deploy` skill for deployment steps and the GitHub Pages branch-change gotcha.
