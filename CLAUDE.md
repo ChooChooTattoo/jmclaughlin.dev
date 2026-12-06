@@ -59,6 +59,8 @@ npm run test:coverage  # fails below 80% (thresholds in vitest.config.mts)
 npm run build
 ```
 
+Every PR also runs `.github/workflows/lighthouse.yml` (check name `Lighthouse budget`): Lighthouse CI against the built static export in `out/`, failing below 90 in Performance, Accessibility, Best Practices or SEO. The budget lives in `lighthouserc.json`. Run it locally after a build with `npm run lighthouse` (needs Chrome); reports land in `.lighthouseci/reports/` and, in CI, in the `lighthouse-reports` artifact.
+
 ## Testing convention
 
 - Test through the profile page seam: render `ProfilePage` (`components/ProfilePage.test.tsx`) with small fixtures or the real `profile`, and check what a visitor can observe: roles, accessible names, headings, landmarks and link targets, found with Testing Library's `getByRole` and similar queries.
