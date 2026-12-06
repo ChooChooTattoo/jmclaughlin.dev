@@ -18,6 +18,15 @@ const fixture: Profile = {
   ],
 };
 
+/** The nav's links to page sections, in order, leaving out the home link. */
+function navSectionTargets(): (string | null)[] {
+  const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+  return within(nav)
+    .getAllByRole("link")
+    .map((link) => link.getAttribute("href"))
+    .filter((href) => href !== "#");
+}
+
 describe("ProfilePage", () => {
   it("shows the profile's headline as the top-level heading", () => {
     render(<ProfilePage profile={fixture} />);
@@ -74,11 +83,7 @@ describe("ProfilePage projects with one Project", () => {
 
   it("links to the Projects section from the nav, in page order", () => {
     render(<ProfilePage profile={fixture} />);
-    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
-    const sectionTargets = within(nav)
-      .getAllByRole("link")
-      .map((link) => link.getAttribute("href"))
-      .filter((href) => href !== "#");
+    const sectionTargets = navSectionTargets();
 
     expect(sectionTargets).toEqual(["#experience", "#projects", "#contact"]);
   });
@@ -114,11 +119,7 @@ describe.each([
 ])("ProfilePage structure with %s", (_, content) => {
   it("points every nav link at a rendered section", () => {
     render(<ProfilePage profile={content} />);
-    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
-    const sectionTargets = within(nav)
-      .getAllByRole("link")
-      .map((link) => link.getAttribute("href"))
-      .filter((href) => href !== "#");
+    const sectionTargets = navSectionTargets();
     const sectionIds = screen.getAllByRole("region").map((section) => `#${section.id}`);
 
     expect(sectionTargets).not.toHaveLength(0);
