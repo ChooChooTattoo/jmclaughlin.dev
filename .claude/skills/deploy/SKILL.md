@@ -17,7 +17,7 @@ To redeploy `main` without a new commit: `gh workflow run deploy.yml`.
 
 ## Custom domain
 
-The domain comes from `public/CNAME`, which Next.js copies into `out/`. `public/.nojekyll` stops Pages from running Jekyll on the build.
+The domain is set in **Settings → Pages → Custom domain**. Pages deployed from a workflow ignore CNAME files, so `public/CNAME` (copied into `out/`) only records it. `public/.nojekyll` stops Pages from running Jekyll on the build.
 
 ## Gotcha: changing the deploy trigger branch
 

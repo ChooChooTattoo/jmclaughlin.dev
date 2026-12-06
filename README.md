@@ -2,7 +2,7 @@
 
 The source of [jmclaughlin.dev](https://jmclaughlin.dev), Joe McLaughlin's profile site: a public professional profile linked from his résumé. It presents Joe and his Experience first, and Projects only when they exist (terms are defined in [`GLOSSARY.md`](GLOSSARY.md)).
 
-The site is also a practice ground for an AI-driven software development lifecycle. Since the initial version, changes have come through specs, tickets, test-driven implementation and review, done with Claude Code, and every change passes the same automated quality gate.
+The site is also a practice ground for an AI-driven software development lifecycle. Its first version came from a one-off spec (kept in `.kiro/specs/`). Changes since then go through specs, tickets, test-driven implementation and review, done with Claude Code, and every pull request runs the same automated quality gate.
 
 ## Stack
 
@@ -22,7 +22,7 @@ The site is also a practice ground for an AI-driven software development lifecyc
 | `components/ProfilePage.tsx` | Renders the whole page from a `Profile`. It owns the ordered list of sections, and the nav is derived from it, so every nav link points at a rendered section. |
 | `components/` | Presentation-only section components (Hero, About, Skills, Experience, Projects, Contact, Nav). |
 | `app/` | The route, site metadata (`siteMetadata.ts`) and the build-time sitemap (`sitemap.ts`). |
-| `public/` | Static assets, including `CNAME` (the custom domain) and `robots.txt`. |
+| `public/` | Static assets, including `robots.txt`, `.nojekyll` and `CNAME` (a record of the custom domain). |
 | `scripts/` | Image and favicon optimization. See [`scripts/README.md`](scripts/README.md). |
 
 ## Run, test and build
@@ -38,6 +38,7 @@ npm test               # Vitest, once
 npm run test:coverage  # fails below 80% coverage
 npm run build          # static export to out/
 npm run lighthouse     # Lighthouse CI against out/ (run after a build; needs Chrome)
+npm run optimize:images  # compress images and create WebP versions before adding them
 ```
 
 Tests check what a visitor can observe through the profile page: headings, landmarks, accessible names and link targets. They use no snapshots and assert no implementation details, so a refactor that leaves the page unchanged breaks no test.
@@ -51,7 +52,7 @@ Every pull request runs two checks:
 
 ## Deploy
 
-A merge to `main` is a deploy. `.github/workflows/deploy.yml` builds the static export and publishes `out/` to GitHub Pages. The custom domain comes from `public/CNAME`, which the build copies into `out/`. To redeploy without a new commit, run `gh workflow run deploy.yml`.
+A merge to `main` is a deploy. `.github/workflows/deploy.yml` builds the static export and publishes `out/` to GitHub Pages. The custom domain (jmclaughlin.dev) is set in the repository's GitHub Pages settings. Pages deployed from a workflow ignore CNAME files, so `public/CNAME` only records the domain. To redeploy without a new commit, run `gh workflow run deploy.yml`.
 
 ## How it's built: the AI-SDLC workflow
 
@@ -61,6 +62,6 @@ Work moves through a fixed sequence, with Claude Code and the [mattpocock-skills
 2. **Spec.** The outcome becomes a spec issue with a problem statement, user stories, implementation and testing decisions, and what's out of scope.
 3. **Tickets.** The spec is split into small, independently mergeable tickets in GitHub Issues, labelled `ready-for-agent` or `ready-for-human` (see [`docs/agents/`](docs/agents/)).
 4. **Implement with TDD.** Each ticket is built test-first at the agreed seam (red, green, refactor) on its own branch.
-5. **Review.** The change is reviewed against the repo's standards and against the ticket's spec, fixes land on top, and the PR merges only once the quality gate passes.
+5. **Review.** The change is reviewed against the repo's standards and against the ticket's spec, and fixes land on top. The PR merges after the quality gate and Lighthouse checks pass.
 
 [`CLAUDE.md`](CLAUDE.md) holds the conventions agents follow in this repo.
