@@ -3,7 +3,7 @@
 /**
  * Image Optimization Script
  * 
- * This script optimizes images for the portfolio site:
+ * This script optimizes images for the profile site:
  * - Compresses images to reduce file size
  * - Converts images to WebP format where supported
  * - Maintains original images as fallbacks
