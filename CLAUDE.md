@@ -75,7 +75,7 @@ See the `deploy` skill for deployment steps and the GitHub Pages branch-change g
 
 ### next-env.d.ts
 
-`next-env.d.ts` is auto-managed by Next.js and is gitignored. Running `npm run dev` (Turbopack) and `npm run build` generate different content, so the file must not be committed. It is regenerated automatically by any `next` command, so CI pipelines should run `npm run build` before any typecheck step.
+`next-env.d.ts` is auto-managed by Next.js and is gitignored. Running `npm run dev` (Turbopack) and `npm run build` generate different content, so the file must not be committed. It is regenerated automatically by any `next` command, so typecheck must run after a `next` command. `npm run typecheck` runs `next typegen` first for this reason.
 
 ## Agent skills
 
