@@ -10,7 +10,9 @@ const fixture: Profile = {
   experience: [
     { title: "Collaborator", company: "Analytical Engine", period: "1842 - 1843" },
   ],
-  projects: { placeholder: "Coming Soon" },
+  projects: [
+    { title: "Note G", summary: "An algorithm for computing Bernoulli numbers." },
+  ],
   contactLinks: [
     { type: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/example/" },
   ],
@@ -38,6 +40,47 @@ describe("ProfilePage", () => {
 
     expect(within(nav).getByRole("link", { name: "Experience" })).toBeInTheDocument();
     expect(screen.queryByText(/resume/i)).not.toBeInTheDocument();
+  });
+});
+
+describe("ProfilePage projects", () => {
+  it("shows no Projects section or nav link when there are no Projects", () => {
+    render(<ProfilePage profile={{ ...fixture, projects: [] }} />);
+    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+
+    expect(screen.queryByRole("region", { name: "Projects" })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole("link", { name: "Projects" })).not.toBeInTheDocument();
+  });
+});
+
+describe("ProfilePage projects with the real profile", () => {
+  it("shows no Coming Soon placeholder", () => {
+    render(<ProfilePage profile={profile} />);
+
+    expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
+  });
+});
+
+describe("ProfilePage projects with one Project", () => {
+  it("shows the Project in a Projects section", () => {
+    render(<ProfilePage profile={fixture} />);
+    const projects = within(screen.getByRole("region", { name: "Projects" }));
+
+    expect(projects.getByRole("heading", { level: 3, name: "Note G" })).toBeInTheDocument();
+    expect(
+      projects.getByText("An algorithm for computing Bernoulli numbers."),
+    ).toBeInTheDocument();
+  });
+
+  it("links to the Projects section from the nav, in page order", () => {
+    render(<ProfilePage profile={fixture} />);
+    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+    const sectionTargets = within(nav)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"))
+      .filter((href) => href !== "#");
+
+    expect(sectionTargets).toEqual(["#experience", "#projects", "#contact"]);
   });
 });
 
@@ -78,7 +121,7 @@ describe.each([
       .filter((href) => href !== "#");
     const sectionIds = screen.getAllByRole("region").map((section) => `#${section.id}`);
 
-    expect(sectionTargets).toEqual(["#experience", "#projects", "#contact"]);
+    expect(sectionTargets).not.toHaveLength(0);
     for (const target of sectionTargets) {
       expect(sectionIds).toContain(target);
     }
