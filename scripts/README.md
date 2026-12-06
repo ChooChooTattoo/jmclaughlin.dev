@@ -1,6 +1,6 @@
-# Portfolio Site Scripts
+# Profile Site Scripts
 
-This directory contains utility scripts for maintaining and optimizing the portfolio site.
+This directory contains utility scripts for maintaining and optimizing the profile site.
 
 ## Available Scripts
 
@@ -69,7 +69,7 @@ node scripts/optimize-favicon.js
 **Note**: This script creates a PNG version of the favicon. To use it:
 1. Review the generated `favicon-temp.png`
 2. If satisfied, rename it to `favicon.png`
-3. Update `app/layout.tsx` to reference the PNG favicon
+3. Reference the PNG favicon from the metadata in `app/siteMetadata.ts`
 4. Modern browsers support PNG favicons and they're typically smaller
 
 **Requirements**:
