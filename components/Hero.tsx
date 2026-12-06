@@ -1,11 +1,14 @@
+import { sectionHeadingId } from "./sectionHeadingId";
+
 interface HeroProps {
+  id: string;
   headline: string;
   valueProposition: string;
 }
 
-export default function Hero({ headline, valueProposition }: HeroProps): React.JSX.Element {
+export default function Hero({ id, headline, valueProposition }: HeroProps): React.JSX.Element {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 py-12 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
+    <section id={id} aria-labelledby={sectionHeadingId(id)} className="relative min-h-screen flex items-center justify-center px-4 py-12 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
       <picture className="absolute inset-0 z-0">
         <source srcSet="/pictured-rocks.webp" type="image/webp" />
         <img
@@ -17,6 +20,7 @@ export default function Hero({ headline, valueProposition }: HeroProps): React.J
       <div className="absolute inset-0 z-0 bg-black/45" />
       <div className="relative z-10 mx-auto max-w-4xl text-center w-full">
         <h1
+          id={sectionHeadingId(id)}
           style={{ fontFamily: 'var(--font-satisfy), cursive' }}
           className="tracking-[0.02em] text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
         >

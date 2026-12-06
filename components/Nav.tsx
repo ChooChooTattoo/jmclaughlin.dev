@@ -2,15 +2,18 @@
 
 import { useEffect, useState } from 'react';
 
-const navLinks = [
-  { label: 'Resume', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
-];
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface NavProps {
+  links: readonly NavLink[];
+}
 
 const linkClass = 'text-sm font-medium uppercase tracking-widest text-white/70 transition-colors duration-200 hover:text-white';
 
-export default function Nav(): React.JSX.Element {
+export default function Nav({ links }: NavProps): React.JSX.Element {
   const [opacity, setOpacity] = useState(0.15);
 
   useEffect(() => {
@@ -35,7 +38,7 @@ export default function Nav(): React.JSX.Element {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-end px-4 py-5 sm:px-6">
         <ul className="flex items-center gap-8" role="list">
-          {navLinks.map(({ label, href }) => (
+          {links.map(({ label, href }) => (
             <li key={label}>
               <a href={href} className={linkClass}>
                 {label}
