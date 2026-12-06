@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal portfolio website for Joe McLaughlin (jmclaughlin.dev), built with Next.js 16 and deployed to GitHub Pages. The site is configured for static export with unoptimized images to support GitHub Pages hosting.
+This is Joe McLaughlin's profile site (jmclaughlin.dev; see `GLOSSARY.md`: a profile site, not a portfolio), built with Next.js 16 and deployed to GitHub Pages. The site is configured for static export with unoptimized images to support GitHub Pages hosting.
 
 ## Architecture
 
@@ -17,9 +17,13 @@ The Next.js configuration (`next.config.ts`) is set up for static export:
 
 The `out/` directory contains the built static site for deployment.
 
+`app/sitemap.ts` generates `sitemap.xml` at build time (`force-static`, required by `output: 'export'`); its `lastmod` is the build date. `public/robots.txt` points crawlers at it.
+
 ### Content Management
 
 **All profile content lives in `content/profile.ts`**: the `profile` object, plus a named type for each piece (`HeroContent`, `AboutContent`, `SkillCategory`, `ExperienceEntry`, `Project`, `ContactLink`, and `Profile` for the whole). To update the profile site, edit that file, not the components. The type checker rejects content that doesn't fit what the page expects.
+
+Site metadata (title, description, Open Graph) and the canonical `SITE_URL` live in `app/siteMetadata.ts`. The name in them comes from `profile.hero.headline`; `app/layout.tsx` only re-exports the metadata.
 
 ### Component Structure
 
@@ -61,7 +65,8 @@ npm run build
 - Never use snapshots, and never assert implementation details such as class names, internal component structure or props.
 - Presentational components in `/components` get no tests of their own. The `ProfilePage` tests cover them. `app/page.test.tsx` only checks the route renders the real profile.
 - A refactor that leaves the page unchanged must not break any test.
-- `app/layout.tsx` (fonts, metadata) can't render in jsdom and is excluded from coverage. Check it against the built site instead.
+- Framework metadata routes are tested by calling them directly and checking what a crawler or link preview sees: `app/siteMetadata.test.ts` (metadata wording) and `app/sitemap.test.ts` (listed URLs).
+- `app/layout.tsx` (fonts) can't render in jsdom and is excluded from coverage. Check it against the built site instead.
 
 ## Deployment
 

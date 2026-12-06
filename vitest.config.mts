@@ -19,8 +19,9 @@ export default defineConfig({
       include: ["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}"],
       exclude: [
         "**/*.test.{ts,tsx}",
-        // Root layout is framework wiring (next/font, metadata) that can't render
-        // in jsdom. Check it against the built static site instead (Lighthouse CI, #24).
+        // Root layout is framework wiring (next/font) that can't render in jsdom;
+        // its metadata lives in siteMetadata.ts and is tested there. Check the
+        // layout against the built static site instead (Lighthouse CI, #24).
         "app/layout.tsx",
       ],
       reporter: ["text", "json-summary"],
