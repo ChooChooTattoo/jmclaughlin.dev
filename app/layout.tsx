@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Lora, Satisfy } from "next/font/google";
 import "./globals.css";
+import { siteMetadata } from "./siteMetadata";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -16,22 +17,7 @@ const satisfy = Satisfy({
   display: "swap",
 });
 
-const siteTitle = "Joe McLaughlin | Engineering Leader";
-const siteDescription =
-  "Professional portfolio of Joe McLaughlin - Engineering leader specializing in Cloud Infrastructure, SRE, and DevOps";
-
-export const metadata: Metadata = {
-  title: siteTitle,
-  description: siteDescription,
-  openGraph: {
-    title: siteTitle,
-    description: siteDescription,
-    url: "https://jmclaughlin.dev",
-    siteName: "Joe McLaughlin Portfolio",
-    locale: "en_US",
-    type: "website",
-  },
-};
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
   children,
