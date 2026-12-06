@@ -31,7 +31,8 @@ export interface ProjectsContent {
 export interface ContactLink {
   type: "github" | "linkedin";
   label: string;
-  url: string;
+  /** Contact links open in a new tab, so they must be web URLs. */
+  url: `https://${string}`;
 }
 
 export interface Profile {
