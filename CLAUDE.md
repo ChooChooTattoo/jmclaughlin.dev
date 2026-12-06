@@ -19,18 +19,14 @@ The `out/` directory contains the built static site for deployment.
 
 ### Content Management
 
-**All portfolio content lives in `app/page.tsx`** in a single `siteContent` object. This is the central location for:
-- Hero section (headline, value proposition)
-- About section content
-- Skills categories and individual skills
-- Experience entries (job history)
-- Contact links
-
-To update site content, edit the `siteContent` object in `app/page.tsx`, not the individual component files.
+**All profile content lives in `content/profile.ts`**: the `profile` object, plus a named type for each piece (`Hero`, `About`, `SkillCategory`, `ExperienceEntry`, `Projects`, `ContactLink`, and `Profile` for the whole). To update the profile site, edit that file, not the components. The type checker rejects content that doesn't fit what the page expects.
 
 ### Component Structure
 
-Components in `/components` are presentation-only and receive all data as props. Components are intentionally simple with no internal state or data fetching.
+- `components/ProfilePage.tsx` takes the whole `Profile` as one prop and renders the full page, nav included. `app/page.tsx` only passes the real `profile` in.
+- `ProfilePage` holds the ordered list of sections. Each section has an anchor id, and a nav label if it belongs in the nav. Nav links are derived from that list, so they always point at a rendered section. Add or remove a section there.
+- Each section component takes its `id`, renders a `<section>` with that id, and is labelled by its own heading (`aria-labelledby`).
+- Components in `/components` are presentation-only: they receive all data as props, using the types from `content/profile.ts`.
 
 ### Image Optimization
 
@@ -61,9 +57,9 @@ npm run build
 
 ## Testing convention
 
-- Test the rendered profile page (`app/page.tsx`, next to it in `app/page.test.tsx`) by what a visitor can observe: roles, accessible names, headings, landmarks and link targets, found with Testing Library's `getByRole` and similar queries.
+- Test through the profile page seam: render `ProfilePage` (`components/ProfilePage.test.tsx`) with small fixtures or the real `profile`, and check what a visitor can observe: roles, accessible names, headings, landmarks and link targets, found with Testing Library's `getByRole` and similar queries.
 - Never use snapshots, and never assert implementation details such as class names, internal component structure or props.
-- Presentational components in `/components` get no tests of their own. The page test covers them.
+- Presentational components in `/components` get no tests of their own. The `ProfilePage` tests cover them. `app/page.test.tsx` only checks the route renders the real profile.
 - A refactor that leaves the page unchanged must not break any test.
 - `app/layout.tsx` (fonts, metadata) can't render in jsdom and is excluded from coverage. Check it against the built site instead.
 
