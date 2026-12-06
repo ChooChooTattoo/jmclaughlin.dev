@@ -1,0 +1,41 @@
+# Weekly, grouped dependency updates. Every PR runs the quality gate and
+# Lighthouse budget like any other PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    groups:
+      # `next` and `eslint-config-next` share a version; this group keeps
+      # them moving together on minor and patch releases.
+      npm-minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+      # Majors land in their own grouped PR so they can be reviewed apart
+      # from routine bumps.
+      npm-major:
+        patterns:
+          - '*'
+        update-types:
+          - major
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions:
+        patterns:
+          - '*'
