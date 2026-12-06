@@ -11,8 +11,9 @@ updates:
     commit-message:
       prefix: chore
     groups:
-      # `next` and `eslint-config-next` share a version; this group keeps
-      # them moving together on minor and patch releases.
+      # `next` and `eslint-config-next` share a version. Both match '*', so
+      # each release lands in one PR: this group for minor and patch, or
+      # `npm-major` for majors.
       npm-minor-and-patch:
         patterns:
           - '*'
@@ -26,6 +27,14 @@ updates:
           - '*'
         update-types:
           - major
+      # Security updates are otherwise one PR per package, which could bump
+      # `next` without `eslint-config-next`. Keep them together.
+      next-security:
+        applies-to: security-updates
+        patterns:
+          - 'next'
+          - 'eslint-config-next'
+          - '@next/*'
 
   - package-ecosystem: github-actions
     directory: /
