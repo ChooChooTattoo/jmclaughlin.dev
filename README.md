@@ -2,7 +2,7 @@
 
 The source of [jmclaughlin.dev](https://jmclaughlin.dev), Joe McLaughlin's profile site: a public professional profile linked from his résumé. It presents Joe and his Experience first, and Projects only when they exist (terms are defined in [`GLOSSARY.md`](GLOSSARY.md)).
 
-The site is also a practice ground for an AI-driven software development lifecycle. Its first version came from a one-off spec (kept in `.kiro/specs/`). Changes since then go through specs, tickets, test-driven implementation and review, done with Claude Code, and every pull request runs the same automated quality gate.
+The site is also a practice ground for an AI-driven software development lifecycle. Changes go through specs, tickets, test-driven implementation and review, done with Claude Code, and every pull request runs the same automated quality gate.
 
 ## Stack
 
