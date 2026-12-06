@@ -64,4 +64,4 @@ Work moves through a fixed sequence, with Claude Code and the [mattpocock-skills
 4. **Implement with TDD.** Each ticket is built test-first at the agreed seam (red, green, refactor) on its own branch.
 5. **Review.** The change is reviewed against the repo's standards and against the ticket's spec, and fixes land on top. The PR merges once the required quality gate passes.
 
-[`CLAUDE.md`](CLAUDE.md) holds the conventions agents follow in this repo.
+[`CODING_STANDARDS.md`](CODING_STANDARDS.md) holds the rules every change is reviewed against, and [`CLAUDE.md`](CLAUDE.md) points agents at what they need.
