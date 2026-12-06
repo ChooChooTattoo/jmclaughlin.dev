@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Profile } from "@/content/profile";
+import { type Profile, profile } from "@/content/profile";
 import ProfilePage from "./ProfilePage";
 
 const fixture: Profile = {
@@ -39,9 +39,14 @@ describe("ProfilePage", () => {
     expect(within(nav).getByRole("link", { name: "Experience" })).toBeInTheDocument();
     expect(screen.queryByText(/resume/i)).not.toBeInTheDocument();
   });
+});
 
+describe.each([
+  ["a fixture", fixture],
+  ["the real profile", profile],
+])("ProfilePage structure with %s", (_, content) => {
   it("points every nav link at a rendered section", () => {
-    render(<ProfilePage profile={fixture} />);
+    render(<ProfilePage profile={content} />);
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const sectionTargets = within(nav)
       .getAllByRole("link")
@@ -56,7 +61,7 @@ describe("ProfilePage", () => {
   });
 
   it("makes every section a landmark named by its heading", () => {
-    render(<ProfilePage profile={fixture} />);
+    render(<ProfilePage profile={content} />);
     const sectionHeadings = [
       ...screen.getAllByRole("heading", { level: 1 }),
       ...screen.getAllByRole("heading", { level: 2 }),

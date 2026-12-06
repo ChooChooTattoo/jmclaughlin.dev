@@ -1,4 +1,5 @@
 import type { SkillCategory } from "@/content/profile";
+import { sectionHeadingId } from "./sectionHeadingId";
 
 interface SkillsProps {
   id: string;
@@ -7,9 +8,9 @@ interface SkillsProps {
 
 export default function Skills({ id, skillCategories }: SkillsProps): React.JSX.Element {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="px-4 py-12 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-12 lg:py-24">
+    <section id={id} aria-labelledby={sectionHeadingId(id)} className="px-4 py-12 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-6xl w-full">
-        <h2 id={`${id}-heading`} className="text-center text-2xl font-bold text-foreground sm:text-3xl md:text-4xl lg:text-5xl">Skills & Expertise</h2>
+        <h2 id={sectionHeadingId(id)} className="text-center text-2xl font-bold text-foreground sm:text-3xl md:text-4xl lg:text-5xl">Skills & Expertise</h2>
         <div className="mt-8 grid gap-4 grid-cols-1 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 xl:grid-cols-4">
           {skillCategories.map((category) => (
             <div key={category.category} className="rounded-lg border border-foreground/10 bg-foreground/5 p-4 sm:p-6">

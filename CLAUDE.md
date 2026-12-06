@@ -19,13 +19,13 @@ The `out/` directory contains the built static site for deployment.
 
 ### Content Management
 
-**All profile content lives in `content/profile.ts`**: the `profile` object, plus a named type for each piece (`Hero`, `About`, `SkillCategory`, `ExperienceEntry`, `Projects`, `ContactLink`, and `Profile` for the whole). To update the profile site, edit that file, not the components. The type checker rejects content that doesn't fit what the page expects.
+**All profile content lives in `content/profile.ts`**: the `profile` object, plus a named type for each piece (`HeroContent`, `AboutContent`, `SkillCategory`, `ExperienceEntry`, `ProjectsContent`, `ContactLink`, and `Profile` for the whole). To update the profile site, edit that file, not the components. The type checker rejects content that doesn't fit what the page expects.
 
 ### Component Structure
 
 - `components/ProfilePage.tsx` takes the whole `Profile` as one prop and renders the full page, nav included. `app/page.tsx` only passes the real `profile` in.
 - `ProfilePage` holds the ordered list of sections. Each section has an anchor id, and a nav label if it belongs in the nav. Nav links are derived from that list, so they always point at a rendered section. Add or remove a section there.
-- Each section component takes its `id`, renders a `<section>` with that id, and is labelled by its own heading (`aria-labelledby`).
+- Each section component takes its `id`, renders a `<section>` with that id, and is labelled by its own heading (`aria-labelledby`, with the heading id from `sectionHeadingId`).
 - Components in `/components` are presentation-only: they receive all data as props, using the types from `content/profile.ts`.
 
 ### Image Optimization
