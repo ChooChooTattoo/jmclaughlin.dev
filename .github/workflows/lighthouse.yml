@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   lighthouse:
-    # Stable name: used as a required status check on main.
+    # Stable name, so branch protection can require this check on main.
     name: Lighthouse budget
     runs-on: ubuntu-latest
     steps:
