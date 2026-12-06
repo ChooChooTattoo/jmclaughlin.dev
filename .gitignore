@@ -5,3 +5,5 @@ out
 .DS_Store
 .vscode
 next-env.d.ts
+coverage
+*.tsbuildinfo
