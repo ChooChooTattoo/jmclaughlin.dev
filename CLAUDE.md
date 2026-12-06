@@ -19,7 +19,7 @@ The `out/` directory contains the built static site for deployment.
 
 ### Content Management
 
-**All profile content lives in `content/profile.ts`**: the `profile` object, plus a named type for each piece (`HeroContent`, `AboutContent`, `SkillCategory`, `ExperienceEntry`, `ProjectsContent`, `ContactLink`, and `Profile` for the whole). To update the profile site, edit that file, not the components. The type checker rejects content that doesn't fit what the page expects.
+**All profile content lives in `content/profile.ts`**: the `profile` object, plus a named type for each piece (`HeroContent`, `AboutContent`, `SkillCategory`, `ExperienceEntry`, `Project`, `ContactLink`, and `Profile` for the whole). To update the profile site, edit that file, not the components. The type checker rejects content that doesn't fit what the page expects.
 
 ### Component Structure
 

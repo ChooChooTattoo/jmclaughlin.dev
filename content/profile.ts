@@ -24,8 +24,11 @@ export interface ExperienceEntry {
   description?: string;
 }
 
-export interface ProjectsContent {
-  placeholder: string;
+/** Something Joe has built, written up for visitors (see GLOSSARY.md). */
+export interface Project {
+  title: string;
+  /** What it is, why it exists and how it was made. */
+  summary: string;
 }
 
 export interface ContactLink {
@@ -40,7 +43,8 @@ export interface Profile {
   about: AboutContent;
   skillCategories: readonly SkillCategory[];
   experience: readonly ExperienceEntry[];
-  projects: ProjectsContent;
+  /** The Projects section and its nav link appear only when this is non-empty. */
+  projects: readonly Project[];
   contactLinks: readonly ContactLink[];
 }
 
@@ -98,9 +102,7 @@ export const profile: Profile = {
       description: "Managed IT infrastructure and systems operations.",
     },
   ],
-  projects: {
-    placeholder: "Coming Soon",
-  },
+  projects: [],
   contactLinks: [
     { type: "github", label: "GitHub", url: "https://github.com/ChooChooTattoo" },
     { type: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/jmclaughlin10/" },
