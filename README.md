@@ -47,8 +47,8 @@ Tests check what a visitor can observe through the profile page: headings, landm
 
 Every pull request runs two checks:
 
-- **Quality gate** (`.github/workflows/quality-gate.yml`): lint, typecheck, tests with an 80% coverage floor, and the build. It also runs on every push to `main`.
-- **Lighthouse budget** (`.github/workflows/lighthouse.yml`): fails if Performance, Accessibility, Best Practices or SEO scores below 90 on the built site. The budget lives in `lighthouserc.json`.
+- **Quality gate** (`.github/workflows/quality-gate.yml`): lint, typecheck, tests with an 80% coverage floor, and the build. It also runs on every push to `main`. It is a required check: `main` accepts changes only through pull requests that pass it.
+- **Lighthouse budget** (`.github/workflows/lighthouse.yml`): fails if Performance, Accessibility, Best Practices or SEO scores below 90 on the built site. The budget lives in `lighthouserc.json`. For now it is informational, not required, because the Performance score varies on shared runners.
 
 ## Deploy
 
@@ -62,6 +62,6 @@ Work moves through a fixed sequence, with Claude Code and the [mattpocock-skills
 2. **Spec.** The outcome becomes a spec issue with a problem statement, user stories, implementation and testing decisions, and what's out of scope.
 3. **Tickets.** The spec is split into small, independently mergeable tickets in GitHub Issues, labelled `ready-for-agent` or `ready-for-human` (see [`docs/agents/`](docs/agents/)).
 4. **Implement with TDD.** Each ticket is built test-first at the agreed seam (red, green, refactor) on its own branch.
-5. **Review.** The change is reviewed against the repo's standards and against the ticket's spec, and fixes land on top. The PR merges after the quality gate and Lighthouse checks pass.
+5. **Review.** The change is reviewed against the repo's standards and against the ticket's spec, and fixes land on top. The PR merges once the required quality gate passes.
 
 [`CLAUDE.md`](CLAUDE.md) holds the conventions agents follow in this repo.
