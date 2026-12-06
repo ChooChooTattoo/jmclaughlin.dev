@@ -15,9 +15,9 @@
     "lighthouse": "lhci autorun"
   },
   "dependencies": {
-    "next": "16.4.5",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@lhci/cli": "^0.16.1",
@@ -31,7 +31,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.5.0",
     "jsdom": "^31.0.1",
     "sharp": "^0.35.4",
     "tailwindcss": "^4",
