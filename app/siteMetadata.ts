@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./site";
+import { profile } from "@/content/profile";
 
-const siteTitle = "Joe McLaughlin | Engineering Leader";
-const siteDescription =
-  "Professional profile of Joe McLaughlin, an engineering leader in cloud infrastructure, site reliability, and DevOps.";
+/** Canonical origin of the profile site, with the trailing slash the static export serves. */
+export const SITE_URL = "https://jmclaughlin.dev/";
+
+const siteName = profile.hero.headline;
+const siteTitle = `${siteName} | Engineering Leader`;
+const siteDescription = `Professional profile of ${siteName}, an engineering leader in cloud infrastructure, site reliability, and DevOps.`;
 
 export const siteMetadata: Metadata = {
   title: siteTitle,
@@ -12,7 +15,7 @@ export const siteMetadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: SITE_URL,
-    siteName: "Joe McLaughlin",
+    siteName,
     locale: "en_US",
     type: "website",
   },

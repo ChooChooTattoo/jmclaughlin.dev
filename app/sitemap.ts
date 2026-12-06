@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "./site";
+import { SITE_URL } from "./siteMetadata";
 
 // Static export requires this route to be prerendered at build time,
 // so lastModified is the date of the build that deployed it.
