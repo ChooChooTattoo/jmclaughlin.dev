@@ -38,11 +38,15 @@ function profileSections(profile: Profile): readonly PageSection[] {
       navLabel: "Experience",
       render: (id) => <Experience id={id} entries={profile.experience} />,
     },
-    {
-      id: "projects",
-      navLabel: "Projects",
-      render: (id) => <Projects id={id} placeholder={profile.projects.placeholder} />,
-    },
+    ...(profile.projects.length > 0
+      ? [
+          {
+            id: "projects",
+            navLabel: "Projects",
+            render: (id: string) => <Projects id={id} projects={profile.projects} />,
+          },
+        ]
+      : []),
     {
       id: "contact",
       navLabel: "Contact",
