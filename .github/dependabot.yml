@@ -36,6 +36,8 @@ updates:
           - 'eslint-config-next'
           - '@next/*'
 
+  # Workflows pin actions to a commit SHA with the version in a trailing
+  # comment. Dependabot bumps both, so keep pins in that form.
   - package-ecosystem: github-actions
     directory: /
     schedule:
