@@ -8,7 +8,7 @@ Joe McLaughlin's profile site (terms in `GLOSSARY.md`): Next.js 16, static expor
 
 ## Ticket workflow
 
-A ticket is done when its PR merges to `main`. Once `/implement` passes review, push the branch and open the PR (`Closes #N`). Joe merges.
+A ticket is done when its PR merges to `main`. Once `/implement` passes review, push the branch and open the PR (`Closes #N`). Joe merges, or tells you in the conversation to merge a specific PR. Then merge only that PR (`gh pr merge N --merge --delete-branch`) and confirm the deploy succeeds. One confirmation covers one PR, never later ones.
 
 ## Gotchas
 
