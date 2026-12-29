@@ -17,7 +17,9 @@ const MAX_BYTES = 400_000;
 
 /**
  * Keep the widths in step with the srcset in components/Hero.tsx.
- * 1320 covers the widest phones (440 CSS px at 3x) within 150 KB. Quality
+ * 1320 is what sizes="100vw" selects on the widest portrait phones (440 CSS
+ * px at 3x), and stays within 150 KB. The hero crops to the screen's height,
+ * so phones still upscale it: a sharper file would break that limit. Quality
  * drops as width grows: extra pixels hide compression, and size stays in budget.
  */
 const VARIANTS = [
@@ -43,6 +45,7 @@ async function main() {
     await writeVariant(width, 'webp', (image) => image.webp({ quality: webp, effort: 6 }));
     await writeVariant(width, 'jpg', (image) => image.jpeg({ quality: jpeg, mozjpeg: true }));
   }
+  console.log('Done. Commit the generated files in public/.');
 }
 
 main().catch((error) => {

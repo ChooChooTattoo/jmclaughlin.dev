@@ -10,7 +10,7 @@ This directory contains utility scripts for maintaining and optimizing the profi
 
 **What it does**:
 - Reads the full-size original, `images/pictured-rocks.jpg`, which is not served
-- Writes resized WebP and JPEG variants to `public/`, replacing the previous ones
+- Writes resized WebP and JPEG variants to `public/`, overwriting files of the same width (delete the files of a width you remove)
 - Fails if a variant is over 400 KB
 
 **Usage**:
@@ -44,7 +44,7 @@ node scripts/optimize-favicon.js
 4. Modern browsers support PNG favicons and they're typically smaller
 
 **Requirements**:
-- `sharp` package (installed as Next.js dependency)
+- `sharp` package (a dev dependency)
 
 ## Adding New Scripts
 
@@ -99,9 +99,9 @@ Provide clear, helpful output:
 ## Troubleshooting
 
 ### "Cannot find module 'sharp'"
-The `sharp` package should be installed as a Next.js dependency. If missing:
+`sharp` is a dev dependency. If missing:
 ```bash
-npm install sharp
+npm ci
 ```
 
 ### "Permission denied"
