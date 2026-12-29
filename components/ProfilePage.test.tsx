@@ -1,3 +1,5 @@
+import { existsSync, statSync } from "node:fs";
+import path from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { type Profile, profile } from "@/content/profile";
@@ -25,6 +27,22 @@ function navSectionTargets(): (string | null)[] {
     .getAllByRole("link")
     .map((link) => link.getAttribute("href"))
     .filter((href) => href !== "#");
+}
+
+const MAX_HERO_FILE_BYTES = 400_000;
+
+interface ImageCandidate {
+  url: string;
+  width: number;
+}
+
+/** The files a srcset offers the browser, with their advertised widths. */
+function srcSetCandidates(element: Element | null | undefined): ImageCandidate[] {
+  const srcSet = element?.getAttribute("srcset") ?? "";
+  return srcSet
+    .split(",")
+    .map((candidate) => candidate.trim().split(/\s+/))
+    .map(([url, width]) => ({ url, width: Number(width?.replace(/w$/, "")) }));
 }
 
 describe("ProfilePage", () => {
@@ -117,6 +135,27 @@ describe.each([
   ["a fixture", fixture],
   ["the real profile", profile],
 ])("ProfilePage structure with %s", (_, content) => {
+  it("offers the hero image in several widths, as WebP with a fallback", () => {
+    render(<ProfilePage profile={content} />);
+    const hero = within(screen.getAllByRole("region")[0]);
+    const image = hero.getByRole("presentation");
+    const webp = image.parentElement?.querySelector('source[type="image/webp"]');
+
+    for (const element of [webp, image]) {
+      const candidates = srcSetCandidates(element);
+
+      expect(element).toHaveAttribute("sizes", "100vw");
+      expect(new Set(candidates.map(({ width }) => width)).size).toBeGreaterThan(1);
+      for (const { url, width } of candidates) {
+        const file = path.join(process.cwd(), "public", url);
+
+        expect(width).toBeGreaterThan(0);
+        expect(existsSync(file), `${url} is served`).toBe(true);
+        expect(statSync(file).size, `${url} size`).toBeLessThanOrEqual(MAX_HERO_FILE_BYTES);
+      }
+    }
+  });
+
   it("points every nav link at a rendered section", () => {
     render(<ProfilePage profile={content} />);
     const sectionTargets = navSectionTargets();

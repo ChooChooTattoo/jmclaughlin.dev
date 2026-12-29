@@ -6,51 +6,22 @@ This directory contains utility scripts for maintaining and optimizing the profi
 
 ### optimize-images.js
 
-**Purpose**: Batch optimize images for web delivery
+**Purpose**: Generate the hero images the site serves
 
 **What it does**:
-- Compresses JPEG, PNG, and GIF images
-- Creates WebP versions for modern browsers
-- Reports file size savings
-- Maintains original format as fallback
+- Reads the full-size original, `images/pictured-rocks.jpg`, which is not served
+- Writes resized WebP and JPEG variants to `public/`, replacing the previous ones
+- Fails if a variant is over 400 KB
 
 **Usage**:
 ```bash
-# Run directly
-node scripts/optimize-images.js
-
-# Or use npm script
 npm run optimize:images
 ```
 
+**When to use**: after replacing the original, or changing the widths or qualities in the script. Widths must match the ones in `components/Hero.tsx`. Commit the generated files.
+
 **Requirements**:
-- `sharp` package (installed as Next.js dependency)
-
-**Example output**:
-```
-Starting image optimization...
-
-Found 3 image(s) to optimize
-
-Optimizing: hero-image.jpg
-  Original: 450.2KB
-  Optimized: 180.5KB
-  Savings: 59.9%
-  WebP: 125.3KB
-
-Optimizing: profile.png
-  Original: 320.8KB
-  Optimized: 210.4KB
-  Savings: 34.4%
-  WebP: 145.2KB
-
-Image optimization complete!
-```
-
-**When to use**:
-- After adding new images to `public/` directory
-- Before deploying to production
-- When updating existing images
+- `sharp` package (a dev dependency)
 
 ### optimize-favicon.js
 

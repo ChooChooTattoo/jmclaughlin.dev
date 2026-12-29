@@ -23,6 +23,7 @@ The site is also a practice ground for an AI-driven software development lifecyc
 | `components/` | Presentation-only section components (Hero, About, Skills, Experience, Projects, Contact, Nav). |
 | `app/` | The route, site metadata (`siteMetadata.ts`) and the build-time sitemap (`sitemap.ts`). |
 | `public/` | Static assets, including `robots.txt`, `.nojekyll` and `CNAME` (a record of the custom domain). |
+| `images/` | Full-size image originals. Not served: `scripts/optimize-images.js` generates the versions in `public/`. |
 | `scripts/` | Image and favicon optimization. See [`scripts/README.md`](scripts/README.md). |
 
 ## Run, test and build
@@ -38,7 +39,7 @@ npm test               # Vitest, once
 npm run test:coverage  # fails below 80% coverage
 npm run build          # static export to out/
 npm run lighthouse     # Lighthouse CI against out/ (run after a build; needs Chrome)
-npm run optimize:images  # compress images and create WebP versions before adding them
+npm run optimize:images  # regenerate the hero images in public/ from images/
 ```
 
 Tests check what a visitor can observe through the profile page: headings, landmarks, accessible names and link targets. They use no snapshots and assert no implementation details, so a refactor that leaves the page unchanged breaks no test.
