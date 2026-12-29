@@ -71,6 +71,30 @@ describe("ProfilePage projects with the real profile", () => {
 });
 
 describe("ProfilePage projects with one Project", () => {
+  it("opens the Project URL in a new tab using the Project title as the link name", () => {
+    const url = "https://example.org/note-g";
+    render(
+      <ProfilePage
+        profile={{ ...fixture, projects: [{ ...fixture.projects[0], url }] }}
+      />,
+    );
+    const projects = within(screen.getByRole("region", { name: "Projects" }));
+    const link = projects.getByRole("link", { name: "Note G" });
+
+    expect(link).toHaveAttribute("href", url);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    expect(link).toHaveAttribute("rel", expect.stringContaining("noreferrer"));
+  });
+
+  it("keeps a Project without a URL as plain text", () => {
+    render(<ProfilePage profile={fixture} />);
+    const projects = within(screen.getByRole("region", { name: "Projects" }));
+
+    expect(projects.getByRole("heading", { name: "Note G" })).toBeInTheDocument();
+    expect(projects.queryByRole("link")).not.toBeInTheDocument();
+  });
+
   it("shows the Project in a Projects section", () => {
     render(<ProfilePage profile={fixture} />);
     const projects = within(screen.getByRole("region", { name: "Projects" }));

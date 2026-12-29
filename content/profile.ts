@@ -29,6 +29,7 @@ export interface Project {
   title: string;
   /** What it is, why it exists and how it was made. */
   summary: string;
+  url?: `https://${string}`;
 }
 
 export interface ContactLink {

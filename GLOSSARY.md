@@ -14,4 +14,4 @@ A standalone document Joe hands to employers (for example, a PDF). The profile s
 
 ## Project
 
-Something Joe has built, written up so a visitor can see what it is, why it exists and how it was made. The Projects section appears only when at least one Project exists; there is no "coming soon" state.
+Something Joe has built, written up so a visitor can see what it is, why it exists and how it was made. Its title may link to the Project. The Projects section appears only when at least one Project exists. There is no "coming soon" state.
