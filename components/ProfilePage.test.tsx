@@ -107,6 +107,30 @@ describe("ProfilePage projects with one Project", () => {
   });
 });
 
+describe("ProfilePage Project links", () => {
+  it("links a Project to where it lives, in a new tab", () => {
+    const url = "https://example.com/note-g";
+    render(
+      <ProfilePage profile={{ ...fixture, projects: [{ ...fixture.projects[0], url }] }} />,
+    );
+    const entry = within(screen.getByRole("article"));
+    const link = entry.getByRole("link", { name: /Note G/ });
+
+    expect(link).toHaveAttribute("href", url);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
+
+  it("shows no link in the entry of a Project without one", () => {
+    render(<ProfilePage profile={fixture} />);
+    const entry = screen.getByRole("article");
+
+    expect(entry).toHaveTextContent("Note G");
+    expect(entry).not.toHaveTextContent(/view/i);
+    expect(within(entry).queryByRole("link")).not.toBeInTheDocument();
+  });
+});
+
 describe("ProfilePage contact with the real profile", () => {
   it("lists exactly GitHub and LinkedIn, with GitHub pointing at ChooChooTattoo", () => {
     render(<ProfilePage profile={profile} />);
