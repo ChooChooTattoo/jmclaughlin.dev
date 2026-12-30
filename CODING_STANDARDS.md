@@ -14,7 +14,7 @@ Commit messages, branching and general engineering defaults come from the user's
 - All profile content lives in `content/profile.ts`, typed by the types exported there. Components hold no profile content, including the person's name.
 - Components in `components/` are presentation-only: they receive all data as props, using those types.
 - `ProfilePage` owns the ordered list of sections, and the nav is derived from it. Add or remove a section there, never in the nav.
-- Each section component takes its `id`, renders a `<section>` with that id, and is labelled by its own heading through `aria-labelledby`, with the heading id from `sectionHeadingId`.
+- Each section component takes its `id` and renders its content inside `Section` (`components/Section.tsx`), which owns the landmark, its label, the spacing, the centred column and the heading. Don't repeat that shell. Hero is the exception: it has its own layout and `h1`, and labels its `<section>` through `aria-labelledby` with the heading id from `sectionHeadingId`.
 - Site metadata and the canonical `SITE_URL` live in `app/siteMetadata.ts`, and take the name from the profile content.
 
 ## Tests
