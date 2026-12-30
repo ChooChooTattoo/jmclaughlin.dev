@@ -24,7 +24,7 @@ The site is also a practice ground for an AI-driven software development lifecyc
 | `app/` | The route, site metadata (`siteMetadata.ts`) and the build-time sitemap (`sitemap.ts`). |
 | `public/` | Static assets, including `robots.txt`, `.nojekyll` and `CNAME` (a record of the custom domain). |
 | `images/` | Full-size image originals. Not served: `scripts/optimize-images.js` generates the versions in `public/`. |
-| `scripts/` | Image and favicon optimization. See [`scripts/README.md`](scripts/README.md). |
+| `scripts/` | Image optimization. See [`scripts/README.md`](scripts/README.md). |
 
 ## Run, test and build
 
