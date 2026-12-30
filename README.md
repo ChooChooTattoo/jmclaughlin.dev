@@ -21,8 +21,8 @@ The site is also a practice ground for an AI-driven software development lifecyc
 | `content/profile.ts` | All profile content, as one typed `profile` object. Edit this to update the profile site. The type checker rejects content that doesn't fit the page. |
 | `components/ProfilePage.tsx` | Renders the whole page from a `Profile`. It owns the ordered list of sections, and the nav is derived from it, so every nav link points at a rendered section. |
 | `components/` | Presentation-only section components (Hero, About, Skills, Experience, Projects, Contact, Nav). |
-| `app/` | The route, site metadata (`siteMetadata.ts`) and the build-time sitemap (`sitemap.ts`). |
-| `public/` | Static assets, including `robots.txt`, `.nojekyll` and `CNAME` (a record of the custom domain). |
+| `app/` | The route, site metadata (`siteMetadata.ts`), and the build-time sitemap (`sitemap.ts`) and `robots.txt` (`robots.ts`). |
+| `public/` | Static assets, including `.nojekyll` and `CNAME` (a record of the custom domain). |
 | `images/` | Full-size image originals. Not served: `scripts/optimize-images.js` generates the versions in `public/`. |
 | `scripts/` | Image optimization. See [`scripts/README.md`](scripts/README.md). |
 
