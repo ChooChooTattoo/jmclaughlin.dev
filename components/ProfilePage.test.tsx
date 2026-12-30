@@ -123,11 +123,11 @@ describe("ProfilePage Project links", () => {
 
   it("shows no link in the entry of a Project without one", () => {
     render(<ProfilePage profile={fixture} />);
-    const entry = screen.getByRole("article");
+    const entry = within(screen.getByRole("article"));
 
-    expect(entry).toHaveTextContent("Note G");
-    expect(entry).not.toHaveTextContent(/view/i);
-    expect(within(entry).queryByRole("link")).not.toBeInTheDocument();
+    expect(entry.queryByRole("link")).not.toBeInTheDocument();
+    // An anchor with no href has no link role, so also check no link text is left behind.
+    expect(entry.getAllByText(/Note G/)).toHaveLength(1);
   });
 });
 
