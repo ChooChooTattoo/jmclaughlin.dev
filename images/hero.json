@@ -1,0 +1,6 @@
+{
+  "baseName": "pictured-rocks",
+  "original": { "width": 4080, "height": 3072 },
+  "widths": [640, 1320, 1920, 2560],
+  "fallbackWidth": 1920
+}

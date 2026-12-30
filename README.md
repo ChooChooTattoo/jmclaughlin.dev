@@ -23,7 +23,7 @@ The site is also a practice ground for an AI-driven software development lifecyc
 | `components/` | Presentation-only section components (Hero, About, Skills, Experience, Projects, Contact, Nav). |
 | `app/` | The route, site metadata (`siteMetadata.ts`), and the build-time sitemap (`sitemap.ts`) and `robots.txt` (`robots.ts`). |
 | `public/` | Static assets, including `.nojekyll` and `CNAME` (a record of the custom domain). |
-| `images/` | Full-size image originals. Not served: `scripts/optimize-images.js` generates the versions in `public/`. |
+| `images/` | The hero image's full-size original, and `hero.json`, the one place for its facts (see [`scripts/README.md`](scripts/README.md)). Not served: `scripts/optimize-images.js` generates the versions in `public/`. |
 | `scripts/` | Image optimization. See [`scripts/README.md`](scripts/README.md). |
 
 ## Run, test and build

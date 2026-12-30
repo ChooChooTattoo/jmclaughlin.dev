@@ -156,6 +156,14 @@ describe.each([
     }
   });
 
+  it("falls back to one of the hero image's offered files", () => {
+    render(<ProfilePage profile={content} />);
+    const image = within(screen.getAllByRole("region")[0]).getByRole("presentation");
+    const offeredUrls = srcSetCandidates(image).map(({ url }) => url);
+
+    expect(offeredUrls).toContain(image.getAttribute("src"));
+  });
+
   it("points every nav link at a rendered section", () => {
     render(<ProfilePage profile={content} />);
     const sectionTargets = navSectionTargets();
