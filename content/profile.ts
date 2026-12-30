@@ -29,6 +29,8 @@ export interface Project {
   title: string;
   /** What it is, why it exists and how it was made. */
   summary: string;
+  /** Where the Project lives, e.g. its repo. Opens in a new tab, so it must be a web URL. */
+  url?: `https://${string}`;
 }
 
 export interface ContactLink {
